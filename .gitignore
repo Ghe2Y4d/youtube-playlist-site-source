@@ -1,0 +1,14 @@
+.env
+client_secret*.json
+token*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Vercel
+.vercel/
+
+assets/
