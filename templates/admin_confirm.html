@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}確認{% endblock %}
+
+{% block content %}
+  <!-- 誤操作防止の確認のページ（#52）。ここで「はい」を押すまでは何も変わらない -->
+  <div class="confirm-box">
+    {% if action == "delete" %}
+      <h1>リストを削除しますか？</h1>
+      <p class="target">{{ target.name }}（{{ target.created_at | jst }}・{{ target.video_count }}本の動画）</p>
+      <ul>
+        <li>このリストと、入っている動画の記録がすべて消えます。元に戻せません</li>
+        <li>YouTubeの再生リストは消えずに残ります（消すときはYouTubeで消してください）</li>
+      </ul>
+      <form class="confirm-actions" method="post" action="{{ url_for('admin_delete_round', round_id=target.id) }}">
+        <button class="danger" type="submit">削除する</button>
+        <a class="back" href="{{ url_for('admin') }}">やめる</a>
+      </form>
+    {% else %}
+      <h1>アクティブに戻しますか？</h1>
+      <p class="target">{{ target.name }}（{{ target.created_at | jst }}・{{ target.video_count }}本の動画）</p>
+      <ul>
+        <li>このリストに、動画を追加・削除できるようになります</li>
+        {% if active %}
+          <li>いまのアクティブなリスト「{{ active.name }}」は受け付けを終えます（消えはしません）</li>
+        {% endif %}
+      </ul>
+      <form class="confirm-actions" method="post" action="{{ url_for('admin_activate', round_id=target.id) }}">
+        <button type="submit">アクティブに戻す</button>
+        <a class="back" href="{{ url_for('admin') }}">やめる</a>
+      </form>
+    {% endif %}
+  </div>
+{% endblock %}

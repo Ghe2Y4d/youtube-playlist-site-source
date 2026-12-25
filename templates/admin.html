@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}管理{% endblock %}
+
+{% block content %}
+  <h1>管理</h1>
+
+  {% if not logged_in %}
+    <!-- 管理者パスワードを聞く（#5）。1時間たつと、また聞く（#41） -->
+    <form class="entry-box admin-login" method="post" action="{{ url_for('admin_login') }}">
+      {% if error %}
+        <p class="error">{{ error }}</p>
+      {% endif %}
+      <input type="password" name="password" placeholder="管理者パスワード" required autofocus>
+      <button type="submit">入る</button>
+    </form>
+  {% else %}
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+    {% if info %}
+      <p class="info">{{ info }}</p>
+    {% endif %}
+
+    <section class="admin-section">
+      <h2>新しいリストを作る</h2>
+      <p class="hint">同じ名前で、YouTubeに限定公開の再生リストを作ります。作ったリストがアクティブになります。</p>
+      <form class="add-row" method="post" action="{{ url_for('admin_create_round') }}">
+        <input class="key-input" type="text" name="name" value="{{ form.name }}"
+               placeholder="リストの名前" required maxlength="150" autocomplete="off">
+        <button type="submit">作る</button>
+      </form>
+    </section>
+
+    <section class="admin-section">
+      <h2>リストの一覧</h2>
+      {% if rounds %}
+        <ol class="playlist">
+          {% for r in rounds %}
+            <li>
+              <span class="body">
+                <span class="title">{{ r.name }}</span>
+                <span class="url">{{ r.created_at | jst }}・{{ r.video_count }}本の動画</span>
+              </span>
+              {% if r.is_active %}
+                <span class="active-badge">アクティブ</span>
+              {% else %}
+                <!-- どちらも確認のページを通る（誤操作防止、#52） -->
+                <a class="button-small" href="{{ url_for('admin_activate', round_id=r.id) }}">アクティブに戻す</a>
+                <a class="button-small danger-text" href="{{ url_for('admin_delete_round', round_id=r.id) }}">削除</a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p class="empty">まだリストがありません</p>
+      {% endif %}
+    </section>
+
+    <section class="admin-section">
+      <h2>YouTubeとの接続</h2>
+      <!-- 直近の操作の結果（#24）。ページを開くたびにYouTubeへ問い合わせはしない -->
+      <dl class="status-list">
+        <dt>直近の操作</dt>
+        <dd>{{ RESULT_LABELS[connection.last_result] }}（{{ connection.last_attempt_at | jst_time }}）</dd>
+        <dt>最後に成功</dt>
+        <dd>{{ connection.last_success_at | jst_time }}</dd>
+        <dt>許可</dt>
+        <dd>{{ "あり" if has_auth else "まだありません" }}</dd>
+      </dl>
+      <div class="add-row">
+        <form method="post" action="{{ url_for('admin_check') }}">
+          <button class="button-quiet-neutral" type="submit">接続を確かめる</button>
+        </form>
+        <form method="post" action="{{ url_for('admin_oauth_start') }}">
+          <button class="button-quiet-neutral" type="submit">許可し直す</button>
+        </form>
+      </div>
+      <p class="hint">「許可し直す」はGoogleの画面に移ります。このサイト専用のGoogleアカウントで許可してください。</p>
+    </section>
+  {% endif %}
+
+  <p><a class="back" href="{{ url_for('index') }}">← 一覧に戻る</a></p>
+{% endblock %}

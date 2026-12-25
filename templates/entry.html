@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}闇のプレイリスト{% endblock %}
+
+{% block content %}
+  <div class="entry-box">
+    <h1>パスワード</h1>
+    <form class="entry-box" method="post" action="{{ url_for('entry') }}">
+      {% if error %}
+        <p class="error">{{ error }}</p>
+      {% endif %}
+      <input type="password" name="passphrase" placeholder="パスワード" required autofocus>
+      <button type="submit">入る</button>
+    </form>
+    <a class="back" href="{{ url_for('privacy') }}">プライバシーポリシー</a>
+  </div>
+{% endblock %}

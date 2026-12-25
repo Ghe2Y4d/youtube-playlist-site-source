@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}動画の削除{% endblock %}
+
+{% block content %}
+  <h1>動画の削除</h1>
+  <div class="delete-box">
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if video %}
+      <label class="video-title spoiler" title="動画のタイトルを見る">
+        <input type="checkbox" hidden>
+        <span class="spoiler-text">{{ video.title }}</span>
+      </label>
+      <form class="delete-box" method="post" action="{{ url_for('delete', video_row_id=video.id) }}">
+        <input type="text" name="delete_key" placeholder="削除キー（半角数字4桁）"
+               required maxlength="4" inputmode="numeric" autocomplete="off" autofocus>
+        <button class="danger" type="submit">削除する</button>
+      </form>
+    {% endif %}
+
+    <a class="back" href="{{ url_for('index') }}">← 一覧に戻る</a>
+  </div>
+{% endblock %}

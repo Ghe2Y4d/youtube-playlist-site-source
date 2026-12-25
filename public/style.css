@@ -1,0 +1,383 @@
+/* 仮の見た目。きちんと作るのはフェーズ3（見た目のラフを作ってから、#17） */
+
+body {
+  margin: 0;
+  background: #1e1f22;
+  color: #e6e6e6;
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 720px;   /* PCで広がりすぎないように */
+  margin: 0 auto;
+  padding: 16px;
+}
+
+a { color: #7cb7ff; }
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+}
+
+/* 見出しと画像を横に並べる */
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title-row h1 { min-width: 0; }
+
+.face {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid #3a3c40;
+  opacity: 0.85;
+}
+
+/* 見出しの下の、再生リストへのリンク（小さく） */
+.playlist-line {
+  margin: 4px 0 16px;
+  font-size: 0.85rem;
+}
+
+/* 一覧のすぐ上：「○本の動画 合計時間 ○:○○:○○」（同じ大きさ、#48, #49） */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 4px 0 8px;
+  color: #a0a0a0;
+}
+
+.summary .total-label { font-size: 1.1rem; color: #c8c8c8; margin-right: -4px; }
+
+.summary .total {
+  font-size: 1.1rem;
+  color: #e6e6e6;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary .count {
+  font-size: 1.1rem;
+  color: #c8c8c8;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 追加フォーム */
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.add-row {
+  display: flex;
+  gap: 8px;
+}
+
+input,
+button {
+  font: inherit;
+  font-size: 1rem;  /* 16px未満だと、iPhoneが入力時に勝手に拡大する */
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #3a3c40;
+}
+
+input {
+  background: #2b2d31;
+  color: #e6e6e6;
+  min-width: 0;
+}
+
+.url-input { width: 100%; box-sizing: border-box; }
+.key-input { flex: 1; }
+
+button {
+  background: #3d6fd6;
+  border-color: #3d6fd6;
+  color: #fff;
+  cursor: pointer;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+button:hover { background: #4a7de6; }
+
+.error {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #4a2226;
+  color: #ffb3b8;
+  font-size: 0.9rem;
+}
+
+/* 動画の一覧：1本1行（CyTubeのプレイリスト欄のイメージ） */
+.playlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #3a3c40;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.playlist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #2b2d31;
+  border-top: 1px solid #3a3c40;
+}
+
+.playlist li:first-child { border-top: none; }
+.playlist li:nth-child(even) { background: #27292d; }
+
+.number {
+  color: #808080;
+  font-size: 0.8rem;
+  min-width: 1.5em;
+  text-align: right;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;  /* 長いタイトルやURLを「…」で切るために必要 */
+  display: flex;
+  flex-direction: column;
+}
+
+.title,
+.url {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.url {
+  font-size: 0.75rem;
+  color: #8a8a8a;
+  text-decoration: none;
+}
+
+.duration {
+  font-variant-numeric: tabular-nums;  /* 数字の幅をそろえる */
+  color: #c0c0c0;
+}
+
+.unsynced {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #5a3e1a;
+  color: #ffcf8a;
+}
+
+.empty {
+  color: #a0a0a0;
+  text-align: center;
+  padding: 32px 0;
+}
+
+/* 削除（×）：押すと削除キーを聞くページへ */
+.delete-link {
+  color: #8a8a8a;
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.delete-link:hover { color: #ffb3b8; background: #4a2226; }
+
+/* 削除キーを聞くページ */
+.delete-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.delete-box .video-title { font-weight: bold; word-break: break-all; }
+.danger { background: #c0434c; border-color: #c0434c; }
+.danger:hover { background: #d3525b; }
+.back { color: #a0a0a0; }
+
+.hint {
+  margin: 0;
+  color: #8a8a8a;
+  font-size: 0.75rem;
+}
+
+/* 入口（合言葉） */
+.entry-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 360px;
+  margin: 15vh auto 0;
+}
+
+.entry-box form { margin: 0; max-width: none; }
+.entry-box .back { text-align: center; font-size: 0.85rem; }
+
+/* プライバシーポリシー */
+.privacy h2 { font-size: 1.05rem; margin: 24px 0 8px; }
+.privacy p, .privacy li { color: #c8c8c8; font-size: 0.95rem; }
+.privacy ul { padding-left: 1.4em; }
+
+/* 管理ページの入口（メインの一番下） */
+.admin-entry { text-align: center; margin-top: 32px; }
+
+.button-secondary {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #3a3c40;
+  border-radius: 6px;
+  color: #a0a0a0;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.button-secondary:hover { color: #e6e6e6; border-color: #5a5c60; }
+
+/* 管理ページ */
+.admin-login { margin-top: 24px; }
+.admin-section { margin-bottom: 28px; }
+.admin-section h2 { font-size: 1.05rem; margin: 0 0 6px; }
+.admin-section .hint { margin-bottom: 10px; }
+.playlist form { margin: 0; }
+
+button.small {
+  font-size: 0.8rem;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+.active-badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #1f4a2e;
+  color: #9be3b0;
+  white-space: nowrap;
+}
+
+/* メインの一番下のリンク */
+.footer-link { text-align: center; font-size: 0.8rem; margin-top: 8px; }
+
+/* タイトルのスポイラー（#43）：押すまで黒い帯で隠す */
+.spoiler { cursor: pointer; }
+
+.spoiler-text {
+  background: #4a4d53;     /* 行の色より少し明るいグレー（真っ黒は圧が強いので） */
+  color: transparent;      /* 文字を透明にして隠す */
+  border-radius: 4px;
+  user-select: none;       /* なぞって選ぶと見えてしまうのを防ぐ */
+  transition: background 0.15s, color 0.15s;
+}
+
+.spoiler:hover .spoiler-text { background: #565a61; }
+
+/* 押した（チェックが入った）ら見せる */
+.spoiler input:checked + .spoiler-text {
+  background: transparent;
+  color: inherit;
+  user-select: auto;
+}
+
+/* 一覧の長いタイトル：「…」も帯の中に入れて、隠れているあいだは「…」も見せない */
+.title .spoiler-text {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+/* 許可切れの注意（#24）：小さく、でも目に入る色で */
+.notice {
+  margin: 0 0 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #4a3a1a;
+  color: #ffd99a;
+  font-size: 0.8rem;
+}
+
+/* 書き出しボタン（一覧の下） */
+.export-form { margin-top: 10px; text-align: right; }
+
+.button-quiet {
+  background: transparent;
+  border: 1px solid #5a3e1a;
+  color: #ffcf8a;
+  font-size: 0.85rem;
+  padding: 6px 12px;
+}
+
+.button-quiet:hover { background: #3a2c14; }
+
+/* 管理ページ：うまくいったときの知らせ */
+.info {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #1f4a2e;
+  color: #9be3b0;
+  font-size: 0.9rem;
+}
+
+/* 管理ページ：接続状態 */
+.status-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+}
+
+.status-list dt { color: #8a8a8a; }
+.status-list dd { margin: 0; }
+
+.button-quiet-neutral {
+  background: transparent;
+  border: 1px solid #3a3c40;
+  color: #c8c8c8;
+  font-size: 0.9rem;
+  padding: 8px 14px;
+}
+
+.button-quiet-neutral:hover { background: #2b2d31; }
+
+.admin-section .add-row + .hint { margin-top: 8px; }
+
+/* 管理ページ：一覧の小さなボタン（リンクの形） */
+.button-small {
+  font-size: 0.8rem;
+  padding: 6px 10px;
+  border: 1px solid #3a3c40;
+  border-radius: 6px;
+  color: #c8c8c8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button-small:hover { background: #2b2d31; }
+.danger-text { color: #ffb3b8; border-color: #5a2a2f; }
+.danger-text:hover { background: #4a2226; }
+
+/* 確認のページ */
+.confirm-box { display: flex; flex-direction: column; gap: 12px; }
+.confirm-box .target { font-weight: bold; word-break: break-all; }
+.confirm-box ul { margin: 0; padding-left: 1.4em; color: #c8c8c8; font-size: 0.9rem; }
+.confirm-actions { display: flex; gap: 10px; align-items: center; }
